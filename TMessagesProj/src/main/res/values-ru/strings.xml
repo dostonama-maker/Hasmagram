@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">OwpenGram</string>
-    <string name="AppNameBeta">OwpenGram Beta</string>
+    <string name="AppName">HasmaGram</string>
+    <string name="AppNameBeta">HasmaGram Beta</string>
     <string name="LanguageName">Русский</string>
     <string name="English">Английский</string>
     <string name="LanguageNameInEnglish">Russian</string>
@@ -209,15 +209,15 @@
     <string name="CheckYourNewEmailSubtitle">Введите код, который пришёл на указанный Вами адрес %1$s.</string>
     <string name="LoginOrSingInWithGoogle">или</string>
     <!--Intro view-->
-    <string name="Page1Title">OwpenGram</string>
+    <string name="Page1Title">HasmaGram</string>
     <string name="Page2Title">Быстрый</string>
     <string name="Page3Title">Открытый</string>
     <string name="Page4Title">Приватный</string>
     <string name="Page5Title">Свой сервер</string>
     <string name="Page6Title">Всё в одном</string>
     <string name="Page1Message">Ваш мессенджер. Ваш сервер.\n**Ваши правила.**</string>
-    <string name="Page2Message">**OwpenGram** быстрый и лёгкий,\nпостроен на проверенном протоколе.</string>
-    <string name="Page3Message">**OwpenGram** бесплатный и открытый:\nкод приложений и сервера на GitHub.</string>
+    <string name="Page2Message">**HasmaGram** быстрый и лёгкий,\nпостроен на проверенном протоколе.</string>
+    <string name="Page3Message">**HasmaGram** бесплатный и открытый:\nкод приложений и сервера на GitHub.</string>
     <string name="Page4Message">Чаты хранятся на выбранном вами\nсервере: своём или том, которому доверяете.</string>
     <string name="Page5Message">Запустите свой сервер, выберите публичный\nили войдите с аккаунтом Telegram.</string>
     <string name="Page6Message">Аккаунты с разных серверов\nрядом в одном приложении.</string>
