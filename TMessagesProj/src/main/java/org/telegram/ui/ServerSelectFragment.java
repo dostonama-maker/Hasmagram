@@ -292,6 +292,8 @@ public class ServerSelectFragment extends BaseFragment {
         Object o = rows.get(position);
         if (o instanceof OwpengramServer) {
             presentFragment(new ServerInfoFragment((OwpengramServer) o, this::reloadServers));
+        } else if ("hasma".equals(o)) {
+            openHasma();
         } else if ("add".equals(o)) {
             presentFragment(new AddServerFragment(null, saved -> {
                 reloadServers();
@@ -601,16 +603,29 @@ public class ServerSelectFragment extends BaseFragment {
     }
 
     private View buildHasmaCell(Context context) {
+        LinearLayout row = new LinearLayout(context);
+        row.setPadding(dp(20), dp(6), dp(20), dp(6));
         TextView tv = new TextView(context);
         tv.setText("Войти в HasmaGram");
         tv.setTextSize(15);
         tv.setTextColor(0xFFFFFFFF);
         tv.setTypeface(AndroidUtilities.bold());
         tv.setGravity(Gravity.CENTER);
-        tv.setBackgroundColor(0xFFA020F0);
-        tv.setOnClickListener(v -> presentFragment(new HasmaLoginActivity()));
-        tv.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
-        return tv;
+        tv.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(14), 0xFFA020F0, 0x33FFFFFF));
+        tv.setOnClickListener(v -> openHasma());
+        row.addView(tv, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 52, Gravity.CENTER_VERTICAL));
+        row.setLayoutParams(new RecyclerView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return row;
+    }
+
+    private void openHasma() {
+        android.widget.Toast.makeText(getParentActivity(), "HasmaGram: открываю…", android.widget.Toast.LENGTH_SHORT).show();
+        try {
+            presentFragment(new HasmaLoginActivity());
+        } catch (Exception e) {
+            android.widget.Toast.makeText(getParentActivity(), "Ошибка: " + e, android.widget.Toast.LENGTH_LONG).show();
+        }
     }
 
     private View buildSpacer(Context context) {
