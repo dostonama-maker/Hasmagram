@@ -373,7 +373,7 @@ public class ContactsController extends BaseController {
         }
     }
 
-    public static final String OWPENGRAM_INVITE_URL = "https://owpengram.org/#download";
+    public static final String OWPENGRAM_INVITE_URL = "https://github.com/dostonama-maker/Hasmagram";
 
     public String getInviteText(int contacts) {
         // OwpenGram: the invite text names OwpenGram, so the fallback link is our download page.

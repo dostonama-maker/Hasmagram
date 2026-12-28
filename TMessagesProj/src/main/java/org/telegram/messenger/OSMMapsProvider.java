@@ -126,7 +126,7 @@ public class OSMMapsProvider implements IMapsProvider {
         if (TextUtils.isEmpty(appId)) {
             appId = context.getPackageName();
         }
-        return "OwpenGram/" + BuildVars.BUILD_VERSION_STRING + " (Android; " + appId + ")";
+        return "HasmaGram/" + BuildVars.BUILD_VERSION_STRING + " (Android; " + appId + ")";
     }
 
     /** The tile URL template of the account's server, or the public OSM tiles. */
