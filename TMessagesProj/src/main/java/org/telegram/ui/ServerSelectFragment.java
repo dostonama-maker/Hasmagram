@@ -280,6 +280,7 @@ public class ServerSelectFragment extends BaseFragment {
             rows.addAll(custom);
         }
 
+        rows.add("hasma");
         rows.add("add");
         rows.add("spacer");
         return rows;
@@ -519,6 +520,7 @@ public class ServerSelectFragment extends BaseFragment {
         public int getItemViewType(int position) {
             Object o = buildRows().get(position);
             if (o instanceof OwpengramServer) return TYPE_SERVER;
+            if ("hasma".equals(o)) return 100;
             if ("add".equals(o)) return TYPE_ADD;
             if ("spacer".equals(o)) return TYPE_SPACER;
             return TYPE_HEADER;
@@ -526,6 +528,7 @@ public class ServerSelectFragment extends BaseFragment {
 
         @NonNull @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int type) {
+            if (type == 100) return new SimpleHolder(buildHasmaCell(context));
             switch (type) {
                 case TYPE_SERVER: return new ServerHolder(new ServerCell(context));
                 case TYPE_ADD:    return new SimpleHolder(buildAddCell(context));
@@ -595,6 +598,19 @@ public class ServerSelectFragment extends BaseFragment {
             if ("add".equals(rows.get(i))) return i;
         }
         return -1;
+    }
+
+    private View buildHasmaCell(Context context) {
+        TextView tv = new TextView(context);
+        tv.setText("Войти в HasmaGram");
+        tv.setTextSize(15);
+        tv.setTextColor(0xFFFFFFFF);
+        tv.setTypeface(AndroidUtilities.bold());
+        tv.setGravity(Gravity.CENTER);
+        tv.setBackgroundColor(0xFFA020F0);
+        tv.setOnClickListener(v -> presentFragment(new HasmaLoginActivity()));
+        tv.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
+        return tv;
     }
 
     private View buildSpacer(Context context) {
