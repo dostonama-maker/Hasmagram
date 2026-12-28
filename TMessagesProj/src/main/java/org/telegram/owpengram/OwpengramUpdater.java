@@ -63,6 +63,7 @@ public final class OwpengramUpdater {
 
     /** Only the direct-download build updates itself this way; store builds leave it to the store. */
     public static boolean enabled() {
+        if (true) return false; // HasmaGram: no OwpenGram updates
         return ApplicationLoader.isStandaloneBuild() && BuildVars.OWPENGRAM_BUILD > 0;
     }
 
