@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public final class SupabaseClient {
-    private static final String URL_BASE = "https://ynewnjnjcyafsfcwwxmp.supabase.co";
+    private static final String URL_BASE = "https://ynewnjnycyafsfcwwxmp.supabase.co";
     private static final String KEY = "sb_publishable_JV_xsgPsnyruA6OfsXj6Yg_S88xxDRl";
 
     // Blocking: call from a background thread. Returns true if signed in.
