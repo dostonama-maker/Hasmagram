@@ -38,8 +38,8 @@ public class HasmaLoginActivity extends BaseFragment {
         box.setPadding(p, p, p, p);
         box.setBackgroundColor(0xFF080808);
 
-        email = field(context, "Email", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-        password = field(context, "Пароль (от 6 знаков)", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        email = field(context, "Email или номер +999…", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        password = field(context, "Пароль или код из бота", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         signIn = button(context, "Войти", false);
         signUp = button(context, "Зарегистрироваться", true);
         status = new TextView(context);

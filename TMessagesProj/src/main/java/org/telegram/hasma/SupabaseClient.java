@@ -23,6 +23,14 @@ public final class SupabaseClient {
         body.put("email", email);
         body.put("password", password);
         String path = signUp ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password";
+        String digits = email.replaceAll("[^0-9]", "");
+        if (!email.contains("@") && digits.startsWith("999")) {
+            body = new JSONObject();
+            body.put("type", "email");
+            body.put("email", digits + "@users.hasmagram.invalid");
+            body.put("token", password.trim());
+            path = "/auth/v1/verify";
+        }
 
         HttpURLConnection c = (HttpURLConnection) new URL(URL_BASE + path).openConnection();
         try {
