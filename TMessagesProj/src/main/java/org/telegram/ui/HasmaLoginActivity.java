@@ -48,6 +48,9 @@ public class HasmaLoginActivity extends BaseFragment {
 
         box.addView(email);
         box.addView(password);
+        Button getCode = button(context, "Получить код в боте", true);
+        getCode.setOnClickListener(v -> askCode());
+        box.addView(getCode);
         box.addView(signIn);
         box.addView(signUp);
         box.addView(status);
@@ -75,6 +78,26 @@ public class HasmaLoginActivity extends BaseFragment {
         b.setLayoutParams(lp);
         b.setOnClickListener(v -> submit(register));
         return b;
+    }
+
+    private void askCode() {
+        String digits = email.getText().toString().replaceAll("[^0-9]", "");
+        if (!digits.startsWith("999") || digits.length() != 11) {
+            status.setText("Введите номер HasmaGram +999…");
+            return;
+        }
+        status.setText("Отправляю запрос…");
+        new Thread(() -> {
+            String result;
+            try {
+                SupabaseClient.requestCode(digits);
+                result = "Если номер зарегистрирован, код придёт в бот";
+            } catch (Exception e) {
+                result = "Ошибка: " + e.getMessage();
+            }
+            String message = result;
+            AndroidUtilities.runOnUIThread(() -> status.setText(message));
+        }).start();
     }
 
     private void submit(boolean register) {

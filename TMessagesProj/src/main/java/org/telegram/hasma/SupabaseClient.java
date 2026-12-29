@@ -63,6 +63,26 @@ public final class SupabaseClient {
         }
     }
 
+    // Asks the bot to send a code to the owner of this number.
+    public static void requestCode(String digits) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(URL_BASE + "/rest/v1/rpc/request_code").openConnection();
+        try {
+            c.setRequestMethod("POST");
+            c.setConnectTimeout(15000);
+            c.setReadTimeout(15000);
+            c.setRequestProperty("apikey", KEY);
+            c.setRequestProperty("Content-Type", "application/json");
+            c.setDoOutput(true);
+            try (OutputStream out = c.getOutputStream()) {
+                out.write(new JSONObject().put("p_number", Long.parseLong(digits)).toString().getBytes(StandardCharsets.UTF_8));
+            }
+            int code = c.getResponseCode();
+            if (code >= 400) throw new IOException("HTTP " + code);
+        } finally {
+            c.disconnect();
+        }
+    }
+
     private static String read(InputStream in) throws IOException {
         if (in == null) return "{}";
         try (Scanner s = new Scanner(in, "UTF-8").useDelimiter("\\A")) {
